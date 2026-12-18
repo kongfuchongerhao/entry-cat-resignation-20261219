@@ -14,6 +14,7 @@ ENTRY = (
 
 
 def main() -> None:
+    # MAKEFUN_OUTPUT_DIR lets local runs redirect the entry file.
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
